@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerForge AI – Smart Resume & Portfolio Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+
+<!-- Particle Background -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">⚡</span>
+    <span class="logo-text">CareerForge<span class="logo-ai"> AI</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-section="dashboard">
+      <span class="nav-icon">📊</span><span>Dashboard</span>
+    </a>
+    <a class="nav-item" data-section="resume">
+      <span class="nav-icon">📄</span><span>Resume Builder</span>
+    </a>
+    <a class="nav-item" data-section="ats">
+      <span class="nav-icon">🎯</span><span>ATS Checker</span>
+    </a>
+    <a class="nav-item" data-section="enhancer">
+      <span class="nav-icon">✨</span><span>AI Enhancer</span>
+    </a>
+    <a class="nav-item" data-section="portfolio">
+      <span class="nav-icon">🌐</span><span>Portfolio Builder</span>
+    </a>
+    <a class="nav-item" data-section="linkedin">
+      <span class="nav-icon">💼</span><span>LinkedIn Optimizer</span>
+    </a>
+    <a class="nav-item" data-section="career">
+      <span class="nav-icon">🚀</span><span>Career Engine</span>
+    </a>
+    <a class="nav-item" data-section="roadmap">
+      <span class="nav-icon">🗺️</span><span>Career Roadmap</span>
+    </a>
+    <a class="nav-item" data-section="interview">
+      <span class="nav-icon">🎤</span><span>Interview Prep</span>
+    </a>
+    <a class="nav-item" data-section="brand">
+      <span class="nav-icon">🏆</span><span>Brand Score</span>
+    </a>
+    <a class="nav-item" data-section="heatmap">
+      <span class="nav-icon">🔥</span><span>Resume Heatmap</span>
+    </a>
+    <a class="nav-item" data-section="versions">
+      <span class="nav-icon">📁</span><span>Version Manager</span>
+    </a>
+    <a class="nav-item" data-section="settings">
+      <span class="nav-icon">⚙️</span><span>Settings</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content" id="mainContent">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-right">
+      <span class="greeting" id="greetingText">Welcome back 👋</span>
+    </div>
+  </header>
+
+  <!-- ====== DASHBOARD ====== -->
+  <section id="dashboard" class="section active">
+    <div class="section-header">
+      <h1>Dashboard</h1>
+      <p>Your career journey at a glance</p>
+    </div>
+    <div class="stats-grid" id="dashboardStats"></div>
+    <div class="dashboard-bottom">
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-cards">
+          <div class="action-card" onclick="navigate('resume')">
+            <span>📄</span><p>Build Resume</p>
+          </div>
+          <div class="action-card" onclick="navigate('ats')">
+            <span>🎯</span><p>Check ATS</p>
+          </div>
+          <div class="action-card" onclick="navigate('portfolio')">
+            <span>🌐</span><p>Create Portfolio</p>
+          </div>
+          <div class="action-card" onclick="navigate('interview')">
+            <span>🎤</span><p>Practice Interview</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== RESUME BUILDER ====== -->
+  <section id="resume" class="section">
+    <div class="section-header">
+      <h1>AI Resume Builder</h1>
+      <p>Build a professional resume in minutes</p>
+    </div>
+    <div class="resume-layout">
+      <div class="resume-form-panel">
+        <!-- Template Selector -->
+        <div class="card">
+          <h3>Choose Template</h3>
+          <div class="template-grid">
+            <div class="template-chip active" data-template="professional" onclick="selectTemplate(this,'professional')">Professional</div>
+            <div class="template-chip" data-template="corporate" onclick="selectTemplate(this,'corporate')">Corporate</div>
+            <div class="template-chip" data-template="minimalist" onclick="selectTemplate(this,'minimalist')">Minimalist</div>
+            <div class="template-chip" data-template="modern" onclick="selectTemplate(this,'modern')">Modern</div>
+            <div class="template-chip" data-template="academic" onclick="selectTemplate(this,'academic')">Academic</div>
+            <div class="template-chip" data-template="executive" onclick="selectTemplate(this,'executive')">Executive</div>
+            <div class="template-chip" data-template="technical" onclick="selectTemplate(this,'technical')">Technical</div>
+            <div class="template-chip" data-template="creative" onclick="selectTemplate(this,'creative')">Creative</div>
+          </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="card">
+          <h3>Personal Information</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="r_name" placeholder="John Doe" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="r_email" placeholder="john@email.com" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="r_phone" placeholder="+91 98765 43210" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="r_location" placeholder="Hyderabad, India" oninput="updatePreview()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="card">
+          <h3>Education</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Degree</label>
+              <input type="text" id="r_degree" placeholder="B.Tech Computer Science" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>College/University</label>
+              <input type="text" id="r_college" placeholder="JNTU Hyderabad" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>CGPA / Percentage</label>
+              <input type="text" id="r_cgpa" placeholder="8.5 / 10" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Year of Graduation</label>
+              <input type="text" id="r_year" placeholder="2025" oninput="updatePreview()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="card">
+          <h3>Skills</h3>
+          <div class="tag-input-wrapper">
+            <input type="text" id="skillInput" placeholder="Type skill & press Enter" onkeydown="addTag(event,'skills')" />
+          </div>
+          <div class="tag-container" id="skillsContainer"></div>
+        </div>
+
+        <!-- Projects -->
+        <div class="card">
+          <h3>Projects</h3>
+          <div id="projectsContainer"></div>
+          <button class="btn-add" onclick="addProject()">+ Add Project</button>
+        </div>
+
+        <!-- Certifications -->
+        <div class="card">
+          <h3>Certifications</h3>
+          <div id="certsContainer"></div>
+          <button class="btn-add" onclick="addCert()">+ Add Certification</button>
+        </div>
+
+        <!-- Achievements -->
+        <div class="card">
+          <h3>Achievements</h3>
+          <div id="achievementsContainer"></div>
+          <button class="btn-add" onclick="addAchievement()">+ Add Achievement</button>
+        </div>
+
+        <!-- Internships -->
+        <div class="card">
+          <h3>Internships</h3>
+          <div id="internshipsContainer"></div>
+          <button class="btn-add" onclick="addInternship()">+ Add Internship</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="saveResume()">💾 Save Resume</button>
+          <button class="btn-secondary" onclick="clearResume()">🗑️ Clear</button>
+          <button class="btn-accent" onclick="printResume()">🖨️ Download/Print</button>
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="resume-preview-panel">
+        <div class="preview-header">
+          <h3>Live Preview</h3>
+        </div>
+        <div id="resumePreview" class="resume-preview-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ATS CHECKER ====== -->
+  <section id="ats" class="section">
+    <div class="section-header">
+      <h1>ATS Score Checker</h1>
+      <p>Optimize your resume for Applicant Tracking Systems</p>
+    </div>
+    <div class="ats-layout">
+      <div class="ats-score-panel">
+        <div class="card ats-score-card">
+          <h3>Your ATS Score</h3>
+          <div class="circular-gauge" id="atsGauge">
+            <svg viewBox="0 0 120 120" class="gauge-svg">
+              <circle class="gauge-bg" cx="60" cy="60" r="50" />
+              <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="50" />
+            </svg>
+            <div class="gauge-text" id="atsScoreText">0</div>
+          </div>
+          <button class="btn-primary" onclick="runATS()" style="margin-top:1rem;width:100%">Analyze Resume</button>
+        </div>
+      </div>
+      <div class="ats-results-panel">
+        <div class="card">
+          <h3>✅ Strengths</h3>
+          <div id="atsStrengths" class="ats-list"></div>
+        </div>
+        <div class="card">
+          <h3>⚠️ Weaknesses</h3>
+          <div id="atsWeaknesses" class="ats-list"></div>
+        </div>
+        <div class="card">
+          <h3>💡 Suggestions</h3>
+          <div id="atsSuggestions" class="ats-list"></div>
+        </div>
+        <div class="card">
+          <h3>🔑 Keyword Analysis</h3>
+          <div id="atsKeywords" class="ats-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== AI ENHANCER ====== -->
+  <section id="enhancer" class="section">
+    <div class="section-header">
+      <h1>AI Achievement Enhancer</h1>
+      <p>Transform weak statements into powerful impact statements</p>
+    </div>
+    <div class="enhancer-layout">
+      <div class="card">
+        <h3>Input Your Statement</h3>
+        <textarea id="enhancerInput" placeholder="e.g. Made a website" rows="4"></textarea>
+        <button class="btn-primary" onclick="enhanceStatement()" style="margin-top:1rem">✨ Enhance with AI</button>
+      </div>
+      <div class="card" id="enhancerOutput" style="display:none">
+        <h3>Enhanced Versions</h3>
+        <div id="enhancedResults"></div>
+      </div>
+      <div class="card">
+        <h3>Quick Examples</h3>
+        <div class="example-chips">
+          <span class="example-chip" onclick="setExample('Made a website')">Made a website</span>
+          <span class="example-chip" onclick="setExample('Worked on database')">Worked on database</span>
+          <span class="example-chip" onclick="setExample('Did internship')">Did internship</span>
+          <span class="example-chip" onclick="setExample('Built an app')">Built an app</span>
+          <span class="example-chip" onclick="setExample('Wrote code')">Wrote code</span>
+          <span class="example-chip" onclick="setExample('Managed a team')">Managed a team</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PORTFOLIO BUILDER ====== -->
+  <section id="portfolio" class="section">
+    <div class="section-header">
+      <h1>Portfolio Website Builder</h1>
+      <p>Auto-generated from your resume data</p>
+    </div>
+    <div class="portfolio-controls card">
+      <p>Your portfolio is auto-generated from your resume. Make sure you've saved your resume first.</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="generatePortfolio()">🌐 Generate Portfolio</button>
+        <button class="btn-accent" onclick="printPortfolio()">🖨️ Export Portfolio</button>
+      </div>
+    </div>
+    <div id="portfolioPreview"></div>
+  </section>
+
+  <!-- ====== LINKEDIN OPTIMIZER ====== -->
+  <section id="linkedin" class="section">
+    <div class="section-header">
+      <h1>LinkedIn Optimizer</h1>
+      <p>Generate a compelling LinkedIn profile</p>
+    </div>
+    <div class="linkedin-layout">
+      <div class="card">
+        <h3>Your Profile Info</h3>
+        <div class="form-group">
+          <label>Career Goal</label>
+          <input type="text" id="li_goal" placeholder="e.g. Full Stack Developer at a top tech company" />
+        </div>
+        <div class="form-group">
+          <label>Interests (comma separated)</label>
+          <input type="text" id="li_interests" placeholder="e.g. Web Development, AI, Open Source" />
+        </div>
+        <button class="btn-primary" onclick="generateLinkedIn()" style="margin-top:1rem;width:100%">⚡ Generate LinkedIn Content</button>
+      </div>
+      <div id="linkedinOutput"></div>
+    </div>
+  </section>
+
+  <!-- ====== CAREER ENGINE ====== -->
+  <section id="career" class="section">
+    <div class="section-header">
+      <h1>Career Recommendation Engine</h1>
+      <p>Discover careers that match your skillset</p>
+    </div>
+    <div class="card" style="max-width:500px;margin-bottom:1.5rem">
+      <button class="btn-primary" onclick="runCareerEngine()" style="width:100%">🚀 Analyze My Skills</button>
+    </div>
+    <div id="careerCards" class="career-grid"></div>
+  </section>
+
+  <!-- ====== CAREER ROADMAP ====== -->
+  <section id="roadmap" class="section">
+    <div class="section-header">
+      <h1>AI Career Roadmap</h1>
+      <p>A step-by-step plan tailored to your goals</p>
+    </div>
+    <div class="card" style="max-width:500px;margin-bottom:1.5rem">
+      <div class="form-group">
+        <label>Choose Your Target Role</label>
+        <select id="roadmapRole">
+          <option value="frontend">Front-End Developer</option>
+          <option value="fullstack">Full Stack Developer</option>
+          <option value="data">Data Analyst</option>
+          <option value="ai">AI/ML Engineer</option>
+          <option value="uiux">UI/UX Designer</option>
+          <option value="cyber">Cybersecurity Analyst</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="generateRoadmap()" style="width:100%;margin-top:1rem">🗺️ Generate Roadmap</button>
+    </div>
+    <div id="roadmapTimeline" class="timeline"></div>
+  </section>
+
+  <!-- ====== INTERVIEW PREP ====== -->
+  <section id="interview" class="section">
+    <div class="section-header">
+      <h1>Interview Preparation</h1>
+      <p>Practice technical, HR, and behavioral questions</p>
+    </div>
+    <div class="interview-controls card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="interviewCategory">
+            <option value="technical">Technical</option>
+            <option value="hr">HR</option>
+            <option value="behavioral">Behavioral</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Difficulty</label>
+          <select id="interviewDifficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="loadQuestions()">📋 Load Questions</button>
+        <button class="btn-accent" onclick="startQuiz()">🎯 Quiz Mode</button>
+      </div>
+    </div>
+    <div id="questionsContainer" class="questions-grid"></div>
+    <div id="quizContainer" style="display:none"></div>
+  </section>
+
+  <!-- ====== BRAND SCORE ====== -->
+  <section id="brand" class="section">
+    <div class="section-header">
+      <h1>Personal Brand Score</h1>
+      <p>Measure your overall career profile strength</p>
+    </div>
+    <div class="brand-layout">
+      <div class="card brand-score-card">
+        <h3>Brand Score</h3>
+        <div class="circular-gauge">
+          <svg viewBox="0 0 120 120" class="gauge-svg">
+            <circle class="gauge-bg" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill brand-gauge" id="brandGaugeFill" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="gauge-text" id="brandScoreText">0</div>
+        </div>
+        <button class="btn-primary" onclick="calcBrandScore()" style="margin-top:1rem;width:100%">Calculate Score</button>
+      </div>
+      <div class="brand-details" id="brandDetails"></div>
+    </div>
+  </section>
+
+  <!-- ====== HEATMAP ====== -->
+  <section id="heatmap" class="section">
+    <div class="section-header">
+      <h1>Resume Heatmap</h1>
+      <p>See which sections of your resume are strongest</p>
+    </div>
+    <div class="card" style="max-width:400px;margin-bottom:1.5rem">
+      <button class="btn-primary" onclick="generateHeatmap()" style="width:100%">🔥 Generate Heatmap</button>
+    </div>
+    <div id="heatmapContainer" class="heatmap-grid"></div>
+  </section>
+
+  <!-- ====== VERSION MANAGER ====== -->
+  <section id="versions" class="section">
+    <div class="section-header">
+      <h1>Resume Version Manager</h1>
+      <p>Save and manage multiple resume versions</p>
+    </div>
+    <div class="card" style="max-width:500px;margin-bottom:1.5rem">
+      <div class="form-group">
+        <label>Version Name</label>
+        <input type="text" id="versionName" placeholder="e.g. Google Application v1" />
+      </div>
+      <button class="btn-primary" onclick="saveVersion()" style="width:100%;margin-top:1rem">💾 Save Current Resume as Version</button>
+    </div>
+    <div id="versionsContainer" class="versions-grid"></div>
+  </section>
+
+  <!-- ====== SETTINGS ====== -->
+  <section id="settings" class="section">
+    <div class="section-header">
+      <h1>Settings</h1>
+      <p>Customize your CareerForge experience</p>
+    </div>
+    <div class="settings-grid">
+      <div class="card">
+        <h3>Theme</h3>
+        <div class="setting-item">
+          <span>Dark Mode</span>
+          <label class="toggle">
+            <input type="checkbox" id="darkModeToggle" checked onchange="toggleDarkMode()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Accent Color</h3>
+        <div class="color-swatches" id="colorSwatches">
+          <div class="swatch active" style="background:#4F46E5" data-color="#4F46E5" onclick="setAccent(this,'#4F46E5')"></div>
+          <div class="swatch" style="background:#06B6D4" data-color="#06B6D4" onclick="setAccent(this,'#06B6D4')"></div>
+          <div class="swatch" style="background:#10B981" data-color="#10B981" onclick="setAccent(this,'#10B981')"></div>
+          <div class="swatch" style="background:#F59E0B" data-color="#F59E0B" onclick="setAccent(this,'#F59E0B')"></div>
+          <div class="swatch" style="background:#EF4444" data-color="#EF4444" onclick="setAccent(this,'#EF4444')"></div>
+          <div class="swatch" style="background:#EC4899" data-color="#EC4899" onclick="setAccent(this,'#EC4899')"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Animations</h3>
+        <div class="setting-item">
+          <span>Enable Animations</span>
+          <label class="toggle">
+            <input type="checkbox" id="animToggle" checked onchange="toggleAnimations()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <span>Particle Background</span>
+          <label class="toggle">
+            <input type="checkbox" id="particleToggle" checked onchange="toggleParticles()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Data Management</h3>
+        <button class="btn-secondary" onclick="exportData()" style="width:100%;margin-bottom:.5rem">📤 Export All Data</button>
+        <button class="btn-danger" onclick="clearAllData()" style="width:100%">🗑️ Clear All Data</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Print Frame (hidden) -->
+<iframe id="printFrame" style="display:none"></iframe>
+
+<!-- SVG Gradients for Gauges -->
+<svg class="svg-defs">
+  <defs>
+    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="brandGaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<script src="storage.js"></script>
+<script src="app.js"></script>
+<script src="resume.js"></script>
+<script src="ats.js"></script>
+<script src="portfolio.js"></script>
+<script src="interview.js"></script>
+</body>
+</html>
