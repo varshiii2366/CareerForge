@@ -9,6 +9,17 @@ let resumeCerts = [];
 let resumeAchievements = [];
 let resumeInternships = [];
 
+// Escape user-provided text for safe HTML insertion
+function escapeHtml(str) {
+  if (str === undefined || str === null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // ---- Load saved resume on page load ----
 document.addEventListener('DOMContentLoaded', () => {
   const saved = Storage.getResume();
@@ -221,7 +232,7 @@ function tplProfessional(d) {
         ${d.skills.length ? `
         <div style="margin-bottom:1rem">
           <h3 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:#4F46E5;border-bottom:2px solid #4F46E5;padding-bottom:.2rem;margin-bottom:.5rem">Skills</h3>
-          <p style="font-size:.82rem;line-height:1.7;color:#333">${d.skills.join(' • ')}</p>
+          <p style="font-size:.82rem;line-height:1.7;color:#333">${d.skills.map(escapeHtml).join(' • ')}</p>
         </div>` : ''}
 
         ${d.internships.filter(i=>i.role).length ? `
@@ -284,7 +295,7 @@ function tplModern(d) {
         ${d.skills.length ? `
         <div>
           <p style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:.4rem">Skills</p>
-          ${d.skills.map(s=>`<span style="display:inline-block;background:rgba(255,255,255,.15);border-radius:999px;padding:.1rem .5rem;font-size:.7rem;margin:.15rem .1rem">${s}</span>`).join('')}
+          ${d.skills.map(s=>`<span style="display:inline-block;background:rgba(255,255,255,.15);border-radius:999px;padding:.1rem .5rem;font-size:.7rem;margin:.15rem .1rem">${escapeHtml(s)}</span>`).join('')}
         </div>` : ''}
       </div>
       <div style="padding:1.5rem;background:#fff;border-radius:0 8px 8px 0;border:1px solid #e0e0e0;border-left:none">
@@ -322,41 +333,39 @@ function tplModern(d) {
 // ---- TEMPLATE: Technical ----
 function tplTechnical(d) {
   return `
-    <div style="font-family:'Courier New',monospace;color:#00ff41;background:#0d1117;padding:1.5rem;border-radius:8px;border:1px solid #30363d;max-width:700px;margin:0 auto">
+    <div style="font-family:Inter,system-ui,Arial,sans-serif;color:#e6edf3;background:#0d1117;padding:1.5rem;border-radius:8px;border:1px solid #30363d;max-width:700px;margin:0 auto">
       <div style="border-bottom:1px solid #30363d;padding-bottom:.75rem;margin-bottom:1rem">
         <span style="color:#6e7681;font-size:.8rem">// Developer Resume</span>
-        <h1 style="color:#e6edf3;font-size:1.4rem;margin:.3rem 0">${d.name||'Your Name'}</h1>
-        <p style="font-size:.78rem;color:#8b949e;margin:0">${[d.email,d.phone,d.location].filter(Boolean).join(' | ')}</p>
+        <h1 style="color:#e6edf3;font-size:1.4rem;margin:.3rem 0">${escapeHtml(d.name||'Your Name')}</h1>
+        <p style="font-size:.78rem;color:#8b949e;margin:0">${[d.email,d.phone,d.location].filter(Boolean).map(escapeHtml).join(' | ')}</p>
       </div>
       ${d.skills.length ? `
       <div style="margin-bottom:1rem">
-        <p style="color:#7ee787;font-size:.8rem;margin-bottom:.4rem">const skills = [</p>
-        <p style="color:#a5d6ff;font-size:.78rem;padding-left:1rem;margin:.1rem 0">${d.skills.map(s=>`"${s}"`).join(', ')}</p>
-        <p style="color:#7ee787;font-size:.8rem;margin:.1rem 0">];</p>
+        <h3 style="color:#7ee787;font-size:.9rem;margin:0 0 .5rem">Skills</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+          ${d.skills.map(s=>`<span style="background:#071326;color:#a5d6ff;padding:.25rem .6rem;border-radius:999px;font-size:.82rem">${escapeHtml(s)}</span>`).join('')}
+        </div>
       </div>` : ''}
       ${d.degree ? `
       <div style="margin-bottom:1rem">
-        <p style="color:#7ee787;font-size:.8rem;margin-bottom:.4rem">const education = {</p>
-        <p style="color:#a5d6ff;font-size:.78rem;padding-left:1rem;margin:.05rem 0">degree: "${d.degree}",</p>
-        <p style="color:#a5d6ff;font-size:.78rem;padding-left:1rem;margin:.05rem 0">college: "${d.college}",</p>
-        ${d.cgpa ? `<p style="color:#a5d6ff;font-size:.78rem;padding-left:1rem;margin:.05rem 0">cgpa: "${d.cgpa}",</p>` : ''}
-        <p style="color:#7ee787;font-size:.8rem;margin:.1rem 0">};</p>
+        <h3 style="color:#7ee787;font-size:.9rem;margin:0 0 .5rem">Education</h3>
+        <p style="color:#a5d6ff;margin:0;font-size:.9rem">${escapeHtml(d.degree)} — ${escapeHtml(d.college||'')}</p>
+        ${d.cgpa ? `<p style="color:#8b949e;margin:.1rem 0 0;font-size:.85rem">CGPA: ${escapeHtml(d.cgpa)}</p>` : ''}
       </div>` : ''}
       ${d.projects.filter(p=>p.title).length ? `
       <div style="margin-bottom:1rem">
-        <p style="color:#7ee787;font-size:.8rem;margin-bottom:.4rem">const projects = [</p>
+        <h3 style="color:#7ee787;font-size:.9rem;margin:0 0 .5rem">Projects</h3>
         ${d.projects.filter(p=>p.title).map(p=>`
-          <div style="padding-left:1rem;margin:.3rem 0">
-            <p style="color:#ff7b72;font-size:.78rem;margin:0">{ title: "${p.title}",</p>
-            ${p.desc ? `<p style="color:#a5d6ff;font-size:.76rem;margin:.05rem 0 .05rem 1rem">desc: "${p.desc}" },</p>` : '<p style="color:#7ee787;font-size:.78rem;margin:0;padding-left:1rem">},</p>'}
+          <div style="margin-bottom:.6rem">
+            <p style="color:#ff7b72;font-weight:700;margin:0">${escapeHtml(p.title)}</p>
+            ${p.desc ? `<p style="color:#a5d6ff;margin:.15rem 0 0;font-size:.86rem">${escapeHtml(p.desc)}</p>` : ''}
           </div>
         `).join('')}
-        <p style="color:#7ee787;font-size:.8rem">];</p>
       </div>` : ''}
       ${d.certs.filter(c=>c.name).length ? `
       <div>
-        <p style="color:#7ee787;font-size:.8rem;margin-bottom:.4rem">// Certifications</p>
-        ${d.certs.filter(c=>c.name).map(c=>`<p style="font-size:.78rem;color:#8b949e;margin:.2rem 0">/* ${c.name}${c.issuer?' - '+c.issuer:''} */</p>`).join('')}
+        <h3 style="color:#7ee787;font-size:.9rem;margin:0 0 .5rem">Certifications</h3>
+        ${d.certs.filter(c=>c.name).map(c=>`<p style="color:#a5d6ff;margin:.2rem 0">${escapeHtml(c.name)}${c.issuer ? ' — ' + escapeHtml(c.issuer) : ''}</p>`).join('')}
       </div>` : ''}
     </div>
   `;
@@ -379,7 +388,7 @@ function tplCreative(d) {
         ${d.skills.length ? `
         <div style="margin-bottom:1.2rem;text-align:center">
           <h3 style="font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:#764ba2;margin-bottom:.6rem">Skills</h3>
-          <div>${d.skills.map(s=>`<span style="display:inline-block;background:#f3f0ff;color:#764ba2;border:1px solid #c4b5fd;padding:.2rem .65rem;border-radius:999px;font-size:.75rem;margin:.2rem .1rem">${s}</span>`).join('')}</div>
+          <div>${d.skills.map(s=>`<span style="display:inline-block;background:#f3f0ff;color:#764ba2;border:1px solid #c4b5fd;padding:.2rem .65rem;border-radius:999px;font-size:.75rem;margin:.2rem .1rem">${escapeHtml(s)}</span>`).join('')}</div>
         </div>` : ''}
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
           ${d.degree ? `
@@ -444,7 +453,7 @@ function tplCorporate(d) {
       ${d.skills.length ? `
       <div style="margin-bottom:1.5rem">
         <h2 style="font-size:1rem;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 .75rem;border-bottom:2px solid #1e40af;padding-bottom:.5rem">Core Competencies</h2>
-        <p style="font-size:.9rem;line-height:1.8;color:#1f2937;margin:0">${d.skills.join(' • ')}</p>
+        <p style="font-size:.9rem;line-height:1.8;color:#1f2937;margin:0">${d.skills.map(escapeHtml).join(' • ')}</p>
       </div>` : ''}
 
       ${d.degree ? `
@@ -504,7 +513,7 @@ function tplMinimalist(d) {
       ${d.skills.length ? `
       <div style="margin-bottom:2rem">
         <h3 style="font-size:.85rem;font-weight:700;color:#1a202c;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 .75rem">Skills</h3>
-        <p style="margin:0;font-size:.9rem;line-height:1.8;color:#2d3748">${d.skills.join(' • ')}</p>
+        <p style="margin:0;font-size:.9rem;line-height:1.8;color:#2d3748">${d.skills.map(escapeHtml).join(' • ')}</p>
       </div>` : ''}
 
       ${d.internships.filter(i=>i.role).length ? `
@@ -566,7 +575,7 @@ function tplAcademic(d) {
       ${d.skills.length ? `
       <div style="margin-bottom:1.5rem">
         <h2 style="font-size:.95rem;font-weight:700;color:#1a252f;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid #bdc3c7;padding-bottom:.4rem;margin:0 0 .75rem">Core Competencies</h2>
-        <p style="margin:0;font-size:.85rem;line-height:1.8;color:#2c3e50">${d.skills.join(', ')}</p>
+        <p style="margin:0;font-size:.85rem;line-height:1.8;color:#2c3e50">${d.skills.map(escapeHtml).join(', ')}</p>
       </div>` : ''}
 
       ${d.projects.filter(p=>p.title).length ? `
@@ -627,8 +636,8 @@ function tplExecutive(d) {
           <h2 style="font-size:1.1rem;font-weight:800;color:#1a1a2e;text-transform:uppercase;letter-spacing:0.15em;margin:0 0 1rem;padding-bottom:.75rem;border-bottom:3px solid #1e40af">Key Expertise</h2>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
             ${d.skills.map(s => `<div style="padding:.75rem;background:#f8f9fa;border-left:3px solid #1e40af">
-              <p style="margin:0;font-weight:600;color:#1a1a2e;font-size:.95rem">${s}</p>
-            </div>`).join('')}
+                <p style="margin:0;font-weight:600;color:#1a1a2e;font-size:.95rem">${escapeHtml(s)}</p>
+              </div>`).join('')}
           </div>
         </div>` : ''}
 
